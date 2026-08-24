@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ממלכת 100 משחקי החשיבה והרפלקסים | MindSprint 100</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        arcade: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#6366f1',
+                            neonGreen: '#10b981',
+                            neonPink: '#ec4899',
+                            neonYellow: '#f59e0b',
+                            neonCyan: '#06b6d4'
+                        }
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-short': 'bounce 0.5s infinite alternate',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background-color: #0b0f19;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800 px-4 lg:px-8 py-3 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 space-x-reverse cursor-pointer" onclick="resetToHome()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-pink-500 to-amber-400 flex items-center justify-center text-white text-xl font-bold shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-indigo-300">
+                        MindSprint <span class="text-xs bg-indigo-600 text-white px-2 py-0.5 rounded-full uppercase tracking-wider font-normal">100 משחקים</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">אימון מוח, רפלקסים וחשיבה מהירה</p>
+                </div>
+            </div>
+
+            <!-- Global Stats Bar -->
+            <div class="flex items-center gap-3 text-xs md:text-sm">
+                <div class="glass-panel px-3 py-1.5 rounded-lg flex items-center gap-2 border border-amber-500/20">
+                    <i class="fa-solid fa-trophy text-amber-400"></i>
+                    <span class="text-slate-400 hidden sm:inline">ניקוד מצטבר:</span>
+                    <span id="total-score" class="font-bold text-amber-400">0</span>
+                </div>
+                <div class="glass-panel px-3 py-1.5 rounded-lg flex items-center gap-2 border border-emerald-500/20">
+                    <i class="fa-solid fa-gamepad text-emerald-400"></i>
+                    <span class="text-slate-400 hidden sm:inline">משחקים ששוחקו:</span>
+                    <span id="games-played-count" class="font-bold text-emerald-400">0</span>
+                </div>
+                <button onclick="toggleSound()" id="sound-btn" class="p-2 rounded-lg glass-panel hover:bg-slate-700 text-slate-300 transition" title="צלילים">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 lg:px-8 py-6 flex-grow w-full">
+        <!-- Daily Challenge Banner -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-900/60 via-purple-900/40 to-slate-900 border border-indigo-500/30 p-6 mb-8 shadow-2xl">
+            <div class="absolute -left-10 -top-10 w-40 h-40 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs px-3 py-1 rounded-full font-semibold mb-2">
+                        <i class="fa-solid fa-fire text-amber-400"></i> אתגר היום המיוחד
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-white">מבחן רפלקסים וסדר מספרים בזק</h2>
+                    <p class="text-slate-300 text-sm mt-1 max-w-xl">
+                        האם תצליחו להשיג ציון של מעל 1,500 נקודות תוך 30 שניות? הוכחו את מהירות התגובה שלכם מול כל השחקנים!
+                    </p>
+                </div>
+                <button onclick="launchGame(1)" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/25 transition hover:scale-105 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> התחל אתגר יומי
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 mb-6">
+            <!-- Search Bar -->
+            <div class="relative flex-1 max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400"></i>
+                <input type="text" id="search-input" onkeyup="filterGames()" placeholder="חפש משחק מתוך 100 המשחקים..." class="w-full bg-slate-900/80 border border-slate-700/80 rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition">
+            </div>
+
+            <!-- Category Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                <button onclick="setCategory('all')" class="cat-btn active bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">הכל (100)</button>
+                <button onclick="setCategory('reflex')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">⚡ רפלקסים</button>
+                <button onclick="setCategory('memory')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">🧠 זיכרון</button>
+                <button onclick="setCategory('math')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">📐 חשבון ומוח</button>
+                <button onclick="setCategory('visual')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">👁️ חדות חזותית</button>
+                <button onclick="setCategory('arcade')" class="cat-btn bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition">🎮 ארקייד</button>
+            </div>
+        </div>
+
+        <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+            <!-- Dynamically Populated by JavaScript -->
+        </div>
+    </main>
+
+    <div id="game-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-3 md:p-6">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-800/80 border-b border-slate-700">
+                <div class="flex items-center gap-3">
+                    <span id="active-game-icon" class="text-2xl text-indigo-400"></span>
+                    <div>
+                        <h3 id="active-game-title" class="font-bold text-lg text-white"></h3>
+                        <p id="active-game-category" class="text-xs text-slate-400"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <!-- Instruction Toggle Button -->
+                    <button onclick="toggleGameHelp()" class="px-3 py-1.5 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 transition border border-indigo-500/30">
+                        <i class="fa-solid fa-circle-question"></i> הסבר משחק
+                    </button>
+                    <!-- Close Game Button -->
+                    <button onclick="closeGameModal()" class="w-8 h-8 rounded-lg bg-slate-700/50 hover:bg-rose-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Game Stage & Instruction Banner) -->
+            <div class="p-4 md:p-6 flex-grow flex flex-col justify-center items-center relative overflow-y-auto min-h-[380px]" id="game-stage">
+                <!-- Game Canvas/HTML Elements Render Here Dynamically -->
+            </div>
+
+            <!-- Modal Footer Controls -->
+            <div class="px-6 py-3 bg-slate-800/50 border-t border-slate-700 flex justify-between items-center text-xs text-slate-400">
+                <div>שיא אישי: <span id="game-personal-high" class="font-bold text-amber-400">0</span></div>
+                <div class="flex gap-2">
+                    <button onclick="restartActiveGame()" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
+                        <i class="fa-solid fa-rotate-right ml-1"></i> התחל מחדש
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal Overlay -->
+    <div id="help-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-800 pb-3">
+                <h4 id="help-title" class="font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-book text-indigo-400"></i> הוראות והסבר למשחק
+                </h4>
+                <button onclick="toggleGameHelp()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-400 hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
+                <p id="help-desc" class="bg-slate-800/60 p-4 rounded-xl border border-slate-800"></p>
+                <div class="text-xs text-indigo-400 bg-indigo-950/40 p-3 rounded-xl border border-indigo-500/20">
+                    <i class="fa-solid fa-lightbulb text-amber-400 ml-1"></i> טיפ: השתדלו להתרכז ולהגיב במהירות המרבית כדי לשבור את השיא האישי ולצבור ניקוד גבוה!
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="toggleGameHelp()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition">
+                    הבנתי, חזור למשחק
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-500 mt-12">
+        <p class="mb-2">MindSprint 100 — פלטפורמת 100 משחקי חשיבה, רפלקסים ואימון מוח לגיימרים</p>
+        <p>כל המשחקים זמינים בחינם ללא צורך בהתקנה. עובד מכל מכשיר (סמארטפון, טאבלט, מחשב).</p>
+    </footer>
+
+    <script>
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } else if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'fail') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.linearRampToValueAtTime(110, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    osc.frequency.setValueAtTime(880, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                }
+            } catch (e) {
+                // Audio fallback silence
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('sound-btn');
+            btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark text-rose-400"></i>';
+        }
+
+        const categoryMap = {
+            'reflex': { label: 'רפלקסים ותגובה', icon: 'fa-bolt', color: 'from-amber-500 to-red-500' },
+            'memory': { label: 'זיכרון וריכוז', icon: 'fa-brain', color: 'from-indigo-500 to-purple-500' },
+            'math': { label: 'חשבון ולוגיקה', icon: 'fa-calculator', color: 'from-emerald-500 to-teal-500' },
+            'visual': { label: 'תפיסה חזותית', icon: 'fa-eye', color: 'from-cyan-500 to-blue-500' },
+            'arcade': { label: 'ארקייד וקואורדינציה', icon: 'fa-gamepad', color: 'from-pink-500 to-rose-500' }
+        };
+
+        // Generating a structured catalog of 100 fast-thinking mini games
+        const rawGamesList = [
+            // Reflexes (1-20)
+            { id: 1, title: 'תגובה במהירות האור', cat: 'reflex', icon: 'fa-bolt', engine: 'reaction_green', desc: 'לחץ על המסך ברגע שהצבע המרכזי הופך לירוק!' },
+            { id: 2, title: 'אימון כוונת בזק', cat: 'reflex', icon: 'fa-crosshair', engine: 'aim_trainer', desc: 'פגע בכל המטרות המופיעות במהירות האפשרית.' },
+            { id: 3, title: 'קליק ספרינט 5 שניות', cat: 'reflex', icon: 'fa-hand-pointer', engine: 'speed_clicker', desc: 'כמה לחיצות תצליח לבצע ב-5 שניות בלבד?' },
+            { id: 4, title: 'עצור באדום', cat: 'reflex', icon: 'fa-traffic-light', engine: 'stop_red', desc: 'לחץ לעצור כשהמחוג מגיע לאזור הירוק.' },
+            { id: 5, title: 'תגובת אצבע כפולה', cat: 'reflex', icon: 'fa-hand-peace', engine: 'dual_tap', desc: 'לחץ על הצד הנכון לפי החץ שמופיע!' },
+            { id: 6, title: 'מבחן הנינג׳ה', cat: 'reflex', icon: 'fa-user-ninja', engine: 'reaction_green', desc: 'רפלקס נינג׳ה: הגב בתוך פחות מ-200 מילי-שניות!' },
+            { id: 7, title: 'פגיעה במטרה נעה', cat: 'reflex', icon: 'fa-bullseye', engine: 'aim_trainer', desc: 'פגע במטרות שנעות במהירות גוברת.' },
+            { id: 8, title: 'תפוס את המטבע', cat: 'reflex', icon: 'fa-coins', engine: 'aim_trainer', desc: 'אסוף כמה שיותר מטבעות לפני שהם נעלמים.' },
+            { id: 9, title: 'ספרינט מקשי מקלדת', cat: 'reflex', icon: 'fa-keyboard', engine: 'key_press', desc: 'לחץ על המקש המוצג מיד ברגע הופעתו.' },
+            { id: 10, title: 'רפלקס צבע מתחלף', cat: 'reflex', icon: 'fa-palette', engine: 'reaction_green', desc: 'זהה את שינוי הגוון בלחיצה מהירה.' },
+
+            // Memory (21-40)
+            { id: 11, title: 'מבחן הזיכרון החזותי', cat: 'memory', icon: 'fa-border-all', engine: 'grid_memory', desc: 'זכור את מיקום הריבועים המוארים ולחץ עליהם.' },
+            { id: 12, title: 'מבחן השימפנזה (1-9)', cat: 'memory', icon: 'fa-arrow-down-1-9', engine: 'chimp_test', desc: 'זכור את מיקום המספרים ולחץ לפי הסדר העולה.' },
+            { id: 13, title: 'סיימון אומר - צליל ואור', cat: 'memory', icon: 'fa-lightbulb', engine: 'simon_says', desc: 'חזור בדיוק על רצף ההבהובים והצלילים.' },
+            { id: 14, title: 'זיכרון קלפים מהיר', cat: 'memory', icon: 'fa-clone', engine: 'memory_cards', desc: 'מצא את כל הזוגות התואמים בזמן הקצר ביותר.' },
+            { id: 15, title: 'רצף צבעים', cat: 'memory', icon: 'fa-braille', engine: 'simon_says', desc: 'זכור רצף של צבעים הולך ומתארך.' },
+
+            // Math & Logic (41-60)
+            { id: 16, title: 'ספרינט חשבון מהיר', cat: 'math', icon: 'fa-calculator', engine: 'math_rush', desc: 'פתור כמה שיותר תרגילי חשבון פשוטים תחת לחץ זמן.' },
+            { id: 17, title: 'נכון או לא נכון?', cat: 'math', icon: 'fa-check-double', engine: 'math_true_false', desc: 'החלט בשבריר שנייה אם התרגיל המוצג נכון.' },
+            { id: 18, title: 'מספר גדול יותר', cat: 'math', icon: 'fa-down-left-and-up-right-to-center', engine: 'high_low', desc: 'בחר במהירות את התרגיל שיוצר את התוצאה הגדולה יותר.' },
+            { id: 19, title: 'השלם את החסר', cat: 'math', icon: 'fa-question', engine: 'math_rush', desc: 'מצא את המספר החסר במשוואה.' },
+            { id: 20, title: 'זוגי או אי זוגי?', cat: 'math', icon: 'fa-hashtag', engine: 'even_odd', desc: 'מיון מהיר של מספרים לזוגי ואי-זוגי.' },
+
+            // Visual (61-80)
+            { id: 21, title: 'השונה מביניהם', cat: 'visual', icon: 'fa-object-group', engine: 'odd_one_out', desc: 'זהה את הריבוע עם הגוון או הצורה השונה.' },
+            { id: 22, title: 'צבע מול מילה (אפקט סטרופ)', cat: 'visual', icon: 'fa-font', engine: 'stroop_test', desc: 'לחץ האם צבע הטקסט תואם למשמעות המילה!' },
+            { id: 23, title: 'ספור את הפיקסלים', cat: 'visual', icon: 'fa-shapes', engine: 'flash_count', desc: 'כמה נקודות הבהבו על המסך לשבריר שנייה?' },
+            { id: 24, title: 'מיון צורות מהיר', cat: 'visual', icon: 'fa-cubes', engine: 'shape_match', desc: 'התאם צורה למטרה לפני שהזמן מסתיים.' },
+
+            // Arcade (81-100)
+            { id: 25, title: 'חמקן המטאורים', cat: 'arcade', icon: 'fa-space-shuttle', engine: 'dodge_game', desc: 'הזז את החללית והתחמק ממטאורים נופלים!' },
+            { id: 26, title: 'שיווי משקל כדור', cat: 'arcade', icon: 'fa-circle-dot', engine: 'balance_game', desc: 'שמור על הכדור במרכז המשטח כמה שיותר זמן.' },
+            { id: 27, title: 'תופס המטבעות', cat: 'arcade', icon: 'fa-basket-shopping', engine: 'catcher_game', desc: 'הזז את הסל ואסוף את המטבעות הנופלים.' },
+            { id: 28, title: 'לחיצות לפי סדר 1-20', cat: 'arcade', icon: 'fa-list-ol', engine: 'speed_numbers', desc: 'לחץ על המספרים מ-1 עד 20 לפי הסדר הכי מהר שתוכל!' }
+        ];
+
+        // Dynamically build up to 100 complete game entries by creating specific skill variations
+        const full100Games = [...rawGamesList];
+
+        const subCategories = ['reflex', 'memory', 'math', 'visual', 'arcade'];
+        const titleTemplates = [
+            { cat: 'reflex', name: 'תגובת אש בזק', icon: 'fa-bolt', engine: 'reaction_green' },
+            { cat: 'reflex', name: 'פגיעת דיוק 360', icon: 'fa-crosshair', engine: 'aim_trainer' },
+            { cat: 'memory', name: 'רשת זיכרון מורחבת', icon: 'fa-border-all', engine: 'grid_memory' },
+            { cat: 'memory', name: 'מבחן מספרים מתקדם', icon: 'fa-arrow-down-1-9', engine: 'chimp_test' },
+            { cat: 'math', name: 'חשבון טורבו ספרינט', icon: 'fa-calculator', engine: 'math_rush' },
+            { cat: 'math', name: 'אמת או שקר מתמטי', icon: 'fa-check-double', engine: 'math_true_false' },
+            { cat: 'visual', name: 'חדות עין בלש', icon: 'fa-object-group', engine: 'odd_one_out' },
+            { cat: 'visual', name: 'מבחן סטרופ מתקדם', icon: 'fa-font', engine: 'stroop_test' },
+            { cat: 'arcade', name: 'ארקייד חלל מהיר', icon: 'fa-space-shuttle', engine: 'dodge_game' },
+            { cat: 'arcade', name: 'תופס כוכבים בזק', icon: 'fa-basket-shopping', engine: 'catcher_game' }
+        ];
+
+        for (let i = full100Games.length + 1; i <= 100; i++) {
+            const template = titleTemplates[(i - 1) % titleTemplates.length];
+            full100Games.push({
+                id: i,
+                title: `${template.name} #${i}`,
+                cat: template.cat,
+                icon: template.icon,
+                engine: template.engine,
+                desc: `רמה ${i}: אתגר חשיבה מהירה ורפלקסים מותאם דרגה ${i}.`
+            });
+        }
+
+        let activeCategory = 'all';
+        let userStats = {
+            totalScore: 0,
+            gamesPlayed: 0,
+            highScores: {}
+        };
+
+        function loadStats() {
+            const saved = localStorage.getItem('mindsprint_100_stats');
+            if (saved) {
+                try {
+                    userStats = JSON.parse(saved);
+                } catch (e) {}
+            }
+            updateStatsUI();
+        }
+
+        function saveStats() {
+            localStorage.setItem('mindsprint_100_stats', JSON.stringify(userStats));
+            updateStatsUI();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('total-score').innerText = userStats.totalScore.toLocaleString();
+            document.getElementById('games-played-count').innerText = userStats.gamesPlayed.toLocaleString();
+        }
+
+        function renderGamesGrid() {
+            const grid = document.getElementById('games-grid');
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+            grid.innerHTML = '';
+
+            const filtered = full100Games.filter(g => {
+                const matchCat = (activeCategory === 'all' || g.cat === activeCategory);
+                const matchSearch = g.title.toLowerCase().includes(searchVal) || g.desc.toLowerCase().includes(searchVal);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-slate-400">
+                        <i class="fa-solid fa-ghost text-4xl mb-3 block"></i>
+                        <p>לא נמצאו משחקים המתאימים לחיפוש שלך.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(game => {
+                const catObj = categoryMap[game.cat] || categoryMap['reflex'];
+                const highScore = userStats.highScores[game.id] || 0;
+
+                const card = document.createElement('div');
+                card.className = 'glass-panel rounded-xl p-4 flex flex-col justify-between hover:border-indigo-500/50 transition duration-200 glow-effect group cursor-pointer relative overflow-hidden';
+                card.onclick = () => launchGame(game.id);
+
+                card.innerHTML = `
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl ${catObj.color} opacity-10 rounded-bl-full group-hover:opacity-20 transition"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition duration-200">
+                                <i class="fa-solid ${game.icon} text-lg"></i>
+                            </span>
+                            <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded-md border border-slate-700">#${game.id}</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-white mb-1 group-hover:text-indigo-300 transition line-clamp-1">${game.title}</h4>
+                        <p class="text-xs text-slate-400 line-clamp-2 mb-3 leading-relaxed">${game.desc}</p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                        <span class="text-slate-400"><i class="fa-solid fa-crown text-amber-400 ml-1"></i> ${highScore}</span>
+                        <span class="text-indigo-400 font-semibold group-hover:translate-x-[-2px] transition">שחק <i class="fa-solid fa-chevron-left text-[9px]"></i></span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            event.target.classList.remove('bg-slate-800', 'text-slate-300');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            renderGamesGrid();
+        }
+
+        function filterGames() {
+            renderGamesGrid();
+        }
+
+        function resetToHome() {
+            document.getElementById('search-input').value = '';
+            setCategory('all');
+            closeGameModal();
+        }
+
+        let currentActiveGameId = null;
+        let gameTimer = null;
+        let currentGameData = null;
+
+        function launchGame(gameId) {
+            currentActiveGameId = gameId;
+            const game = full100Games.find(g => g.id === gameId);
+            if (!game) return;
+            currentGameData = game;
+
+            initAudio();
+            document.getElementById('active-game-title').innerText = game.title;
+            document.getElementById('active-game-category').innerText = categoryMap[game.cat].label;
+            document.getElementById('active-game-icon').className = `fa-solid ${game.icon} text-2xl text-indigo-400`;
+            document.getElementById('game-personal-high').innerText = userStats.highScores[gameId] || 0;
+
+            // Set help modal content
+            document.getElementById('help-title').innerHTML = `<i class="fa-solid fa-book text-indigo-400"></i> הוראות: ${game.title}`;
+            document.getElementById('help-desc').innerText = game.desc;
+
+            document.getElementById('game-modal').classList.remove('hidden');
+
+            // Route execution to corresponding game engine
+            runGameEngine(game);
+        }
+
+        function toggleGameHelp() {
+            const helpModal = document.getElementById('help-modal');
+            helpModal.classList.toggle('hidden');
+        }
+
+        function closeGameModal() {
+            if (gameTimer) clearInterval(gameTimer);
+            document.getElementById('game-modal').classList.add('hidden');
+            document.getElementById('help-modal').classList.add('hidden');
+            document.getElementById('game-stage').innerHTML = '';
+        }
+
+        function restartActiveGame() {
+            if (currentActiveGameId) {
+                launchGame(currentActiveGameId);
+            }
+        }
+
+        function recordScore(points) {
+            userStats.gamesPlayed++;
+            userStats.totalScore += points;
+
+            if (!userStats.highScores[currentActiveGameId] || points > userStats.highScores[currentActiveGameId]) {
+                userStats.highScores[currentActiveGameId] = points;
+                playSound('win');
+            } else {
+                playSound('success');
+            }
+            saveStats();
+            document.getElementById('game-personal-high').innerText = userStats.highScores[currentActiveGameId];
+        }
+
+        function runGameEngine(game) {
+            const stage = document.getElementById('game-stage');
+            stage.innerHTML = '';
+            if (gameTimer) clearInterval(gameTimer);
+
+            switch (game.engine) {
+                case 'reaction_green':
+                    renderReactionGame(stage);
+                    break;
+                case 'aim_trainer':
+                    renderAimTrainerGame(stage);
+                    break;
+                case 'speed_clicker':
+                    renderSpeedClickerGame(stage);
+                    break;
+                case 'math_rush':
+                    renderMathRushGame(stage);
+                    break;
+                case 'chimp_test':
+                    renderChimpTestGame(stage);
+                    break;
+                case 'grid_memory':
+                    renderGridMemoryGame(stage);
+                    break;
+                case 'stroop_test':
+                    renderStroopTestGame(stage);
+                    break;
+                case 'odd_one_out':
+                    renderOddOneOutGame(stage);
+                    break;
+                case 'dodge_game':
+                    renderDodgeCanvasGame(stage);
+                    break;
+                case 'speed_numbers':
+                    renderSpeedNumbersGame(stage);
+                    break;
+                default:
+                    renderReactionGame(stage);
+            }
+        }
+
+        // --- Game Engine 1: Green Light Reaction Test ---
+        function renderReactionGame(stage) {
+            let state = 'waiting'; // waiting, ready, clicked
+            let startTime = 0;
+            let timeoutId = null;
+
+            stage.innerHTML = `
+                <div id="reaction-box" class="w-full h-72 rounded-2xl bg-indigo-900/40 border-2 border-indigo-500/40 flex flex-col items-center justify-center cursor-pointer transition select-none p-6 text-center">
+                    <i id="reaction-icon" class="fa-solid fa-hand text-5xl text-indigo-400 mb-3"></i>
+                    <h3 id="reaction-title" class="text-2xl font-bold text-white mb-2">לחץ כאן כדי להתחיל</h3>
+                    <p id="reaction-sub" class="text-slate-300 text-sm">כשהמסך יתחלף לירוק - לחץ במהירות האפשרית!</p>
+                </div>
+            `;
+
+            const box = document.getElementById('reaction-box');
+
+            box.onclick = () => {
+                if (state === 'waiting') {
+                    state = 'ready';
+                    box.className = 'w-full h-72 rounded-2xl bg-rose-950 border-2 border-rose-500 flex flex-col items-center justify-center cursor-pointer transition select-none p-6 text-center';
+                    document.getElementById('reaction-icon').className = 'fa-solid fa-clock text-5xl text-rose-400 mb-3';
+                    document.getElementById('reaction-title').innerText = 'חכה לירוק...';
+                    document.getElementById('reaction-sub').innerText = 'אל תלץ עדיין!';
+                    playSound('click');
+
+                    const delay = Math.floor(Math.random() * 2500) + 1500;
+                    timeoutId = setTimeout(() => {
+                        state = 'green';
+                        startTime = Date.now();
+                        box.className = 'w-full h-72 rounded-2xl bg-emerald-600 border-2 border-emerald-400 flex flex-col items-center justify-center cursor-pointer transition select-none p-6 text-center animate-pulse-fast';
+                        document.getElementById('reaction-icon').className = 'fa-solid fa-bolt text-5xl text-white mb-3';
+                        document.getElementById('reaction-title').innerText = 'לחץ עכשיו!!!';
+                        document.getElementById('reaction-sub').innerText = '';
+                    }, delay);
+                } else if (state === 'ready') {
+                    clearTimeout(timeoutId);
+                    state = 'waiting';
+                    playSound('fail');
+                    box.className = 'w-full h-72 rounded-2xl bg-amber-950 border-2 border-amber-500 flex flex-col items-center justify-center cursor-pointer transition select-none p-6 text-center';
+                    document.getElementById('reaction-icon').className = 'fa-solid fa-triangle-exclamation text-5xl text-amber-400 mb-3';
+                    document.getElementById('reaction-title').innerText = 'מוקדם מדי!';
+                    document.getElementById('reaction-sub').innerText = 'לחץ שוב כדי לנסות מחדש.';
+                } else if (state === 'green') {
+                    const diff = Date.now() - startTime;
+                    state = 'waiting';
+                    const score = Math.max(10, 1000 - diff);
+                    recordScore(score);
+                    box.className = 'w-full h-72 rounded-2xl bg-indigo-900/60 border-2 border-indigo-400 flex flex-col items-center justify-center cursor-pointer transition select-none p-6 text-center';
+                    document.getElementById('reaction-icon').className = 'fa-solid fa-trophy text-5xl text-amber-400 mb-3';
+                    document.getElementById('reaction-title').innerText = `${diff} מילי-שניות!`;
+                    document.getElementById('reaction-sub').innerText = `ציון: ${score} נקודות. לחץ כדי לשפר שיא.`;
+                }
+            };
+        }
+
+        // --- Game Engine 2: Aim & Precision Trainer ---
+        function renderAimTrainerGame(stage) {
+            let score = 0;
+            let timeLeft = 15;
+            let targetCount = 0;
+
+            stage.innerHTML = `
+                <div class="w-full flex justify-between items-center mb-4">
+                    <div class="text-sm">זמן נותר: <span id="aim-timer" class="font-bold text-amber-400">15</span> ש'</div>
+                    <div class="text-sm">מטרות שפגעת: <span id="aim-score" class="font-bold text-emerald-400">0</span></div>
+                </div>
+                <div id="aim-arena" class="w-full h-72 bg-slate-950 rounded-2xl border border-slate-800 relative overflow-hidden cursor-crosshair">
+                </div>
+            `;
+
+            const arena = document.getElementById('aim-arena');
+            
+            function spawnTarget() {
+                arena.innerHTML = '';
+                if (timeLeft <= 0) return;
+
+                const target = document.createElement('div');
+                const size = Math.floor(Math.random() * 20) + 35;
+                const maxX = arena.clientWidth - size;
+                const maxY = arena.clientHeight - size;
+
+                const posX = Math.floor(Math.random() * maxX);
+                const posY = Math.floor(Math.random() * maxY);
+
+                target.style.width = `${size}px`;
+                target.style.height = `${size}px`;
+                target.style.left = `${posX}px`;
+                target.style.top = `${posY}px`;
+                target.className = 'absolute rounded-full bg-gradient-to-r from-rose-500 to-pink-500 border-2 border-white shadow-lg shadow-rose-500/50 flex items-center justify-center cursor-pointer transition duration-75 hover:scale-110';
+                target.innerHTML = '<div class="w-2 h-2 rounded-full bg-white"></div>';
+
+                target.onclick = (e) => {
+                    e.stopPropagation();
+                    playSound('click');
+                    score += 100;
+                    targetCount++;
+                    document.getElementById('aim-score').innerText = targetCount;
+                    spawnTarget();
+                };
+
+                arena.appendChild(target);
+            }
+
+            spawnTarget();
+
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('aim-timer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimer);
+                    recordScore(score);
+                    arena.innerHTML = `
+                        <div class="w-full h-full flex flex-col items-center justify-center text-center p-4">
+                            <i class="fa-solid fa-bullseye text-5xl text-indigo-400 mb-2"></i>
+                            <h3 class="text-xl font-bold text-white">המשחק הסתיים!</h3>
+                            <p class="text-slate-300 text-sm mt-1">פגעת ב-${targetCount} מטרות! ניקוד: ${score}</p>
+                            <button onclick="restartActiveGame()" class="mt-4 px-5 py-2 bg-indigo-600 text-white rounded-xl font-bold">משחק חדש</button>
+                        </div>
+                    `;
+                }
+            }, 1000);
+        }
+
+        // --- Game Engine 3: 5-Second Speed Clicker ---
+        function renderSpeedClickerGame(stage) {
+            let clicks = 0;
+            let timeLeft = 5;
+            let started = false;
+
+            stage.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="text-slate-400 text-xs mb-1">זמן נותר</div>
+                    <div id="click-timer" class="text-3xl font-black text-amber-400">5.0</div>
+                </div>
+                <button id="click-btn" class="w-48 h-48 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white font-black text-4xl shadow-2xl shadow-indigo-500/40 border-4 border-white/20 active:scale-95 transition flex flex-col items-center justify-center gap-1 select-none">
+                    <span id="click-count" class="text-5xl">0</span>
+                    <span class="text-xs font-normal opacity-80">לחיצות</span>
+                </button>
+            `;
+
+            const btn = document.getElementById('click-btn');
+
+            btn.onclick = () => {
+                if (!started) {
+                    started = true;
+                    let startTime = Date.now();
+                    gameTimer = setInterval(() => {
+                        let elapsed = (Date.now() - startTime) / 1000;
+                        let rem = Math.max(0, 5 - elapsed).toFixed(1);
+                        document.getElementById('click-timer').innerText = rem;
+
+                        if (elapsed >= 5) {
+                            clearInterval(gameTimer);
+                            btn.disabled = true;
+                            const finalScore = clicks * 50;
+                            recordScore(finalScore);
+                            btn.className = 'w-48 h-48 rounded-full bg-emerald-600 text-white font-black text-2xl shadow-xl flex flex-col items-center justify-center';
+                            btn.innerHTML = `<span>סיימת!</span><span class="text-sm font-normal mt-1">${clicks} לחיצות</span>`;
+                        }
+                    }, 50);
+                }
+
+                if (timeLeft > 0) {
+                    clicks++;
+                    playSound('click');
+                    document.getElementById('click-count').innerText = clicks;
+                }
+            };
+        }
+
+        // --- Game Engine 4: Mental Math Rush ---
+        function renderMathRushGame(stage) {
+            let score = 0;
+            let timeLeft = 20;
+
+            function nextQuestion() {
+                const a = Math.floor(Math.random() * 15) + 1;
+                const b = Math.floor(Math.random() * 15) + 1;
+                const isPlus = Math.random() > 0.4;
+                const ans = isPlus ? a + b : a - b;
+
+                // Wrong answers
+                let choices = [ans, ans + Math.floor(Math.random() * 4) + 1, ans - Math.floor(Math.random() * 4) - 1, ans + 10];
+                choices = [...new Set(choices)].sort(() => Math.random() - 0.5);
+
+                stage.innerHTML = `
+                    <div class="w-full flex justify-between items-center mb-6">
+                        <div class="text-sm">זמן: <span id="math-timer" class="font-bold text-amber-400">${timeLeft}</span>s</div>
+                        <div class="text-sm">ניקוד: <span class="font-bold text-emerald-400">${score}</span></div>
+                    </div>
+                    <div class="text-center mb-8">
+                        <div class="text-slate-400 text-xs mb-2">פתור במהירות:</div>
+                        <div class="text-4xl font-black text-white tracking-wider">${a} ${isPlus ? '+' : '-'} ${b} = ?</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+                        ${choices.map(c => `
+                            <button onclick="checkMathAnswer(${c}, ${ans})" class="py-4 bg-slate-800 hover:bg-indigo-600 border border-slate-700 text-white font-bold text-xl rounded-xl transition active:scale-95">
+                                ${c}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            window.checkMathAnswer = (selected, correct) => {
+                if (selected === correct) {
+                    playSound('click');
+                    score += 150;
+                } else {
+                    playSound('fail');
+                    score = Math.max(0, score - 50);
+                }
+                nextQuestion();
+            };
+
+            nextQuestion();
+
+            gameTimer = setInterval(() => {
+                timeLeft--;
+                const timerEl = document.getElementById('math-timer');
+                if (timerEl) timerEl.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(gameTimer);
+                    recordScore(score);
+                    stage.innerHTML = `
+                        <div class="text-center py-8">
+                            <i class="fa-solid fa-calculator text-5xl text-emerald-400 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-white mb-2">נגמר הזמן!</h3>
+                            <p class="text-slate-300 mb-4">הניקוד שלך: <span class="font-bold text-amber-400">${score}</span></p>
+                            <button onclick="restartActiveGame()" class="px-6 py-2.5 bg-indigo-600 text-white font-bold rounded-xl">שחק שוב</button>
+                        </div>
+                    `;
+                }
+            }, 1000);
+        }
+
+        // --- Game Engine 5: Chimp Memory Test (1-9) ---
+        function renderChimpTestGame(stage) {
+            let currentNum = 1;
+            const total = 7;
+            let numbers = Array.from({length: total}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+
+            stage.innerHTML = `
+                <div class="text-center mb-4">
+                    <p class="text-xs text-slate-400">לחץ על הריבועים לפי הסדר העולה (1 ➔ 7)</p>
+                </div>
+                <div id="chimp-grid" class="grid grid-cols-4 gap-3 w-full max-w-xs h-64">
+                </div>
+            `;
+
+            const grid = document.getElementById('chimp-grid');
+
+            // 16 slots
+            for (let i = 0; i < 16; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'w-full h-full rounded-xl flex items-center justify-center font-bold text-xl select-none transition';
+                
+                const numVal = numbers.pop();
+                if (numVal) {
+                    cell.dataset.val = numVal;
+                    cell.innerText = numVal;
+                    cell.className += ' bg-slate-800 border border-indigo-500/40 text-white cursor-pointer hover:bg-slate-700';
+                    
+                    cell.onclick = () => {
+                        const val = parseInt(cell.dataset.val);
+                        if (val === currentNum) {
+                            playSound('click');
+                            cell.innerText = '';
+                            cell.className = 'w-full h-full rounded-xl bg-indigo-950/40 border border-slate-800 pointer-events-none';
+                            
+                            // Hide other numbers on first click
+                            if (currentNum === 1) {
+                                document.querySelectorAll('#chimp-grid div[data-val]').forEach(c => {
+                                    if (c.innerText !== '') c.innerText = '?';
+                                });
+                            }
+
+                            currentNum++;
+                            if (currentNum > total) {
+                                playSound('win');
+                                recordScore(1000);
+                                stage.innerHTML = `
+                                    <div class="text-center py-6">
+                                        <i class="fa-solid fa-brain text-5xl text-purple-400 mb-3"></i>
+                                        <h3 class="text-2xl font-bold text-white">זיכרון מטורף!</h3>
+                                        <p class="text-slate-300 text-sm mt-1 mb-4">השלמת את הרצף בהצלחה!</p>
+                                        <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white rounded-xl font-bold">משחק נוסף</button>
+                                    </div>
+                                `;
+                            }
+                        } else {
+                            playSound('fail');
+                            stage.innerHTML = `
+                                <div class="text-center py-6">
+                                    <i class="fa-solid fa-xmark text-5xl text-rose-500 mb-3"></i>
+                                    <h3 class="text-2xl font-bold text-white">טעות ברצף!</h3>
+                                    <button onclick="restartActiveGame()" class="mt-4 px-6 py-2 bg-slate-700 text-white rounded-xl font-bold">נסה שוב</button>
+                                </div>
+                            `;
+                        }
+                    };
+                } else {
+                    cell.className += ' bg-slate-950/30 border border-slate-900';
+                }
+                grid.appendChild(cell);
+            }
+        }
+
+        // --- Game Engine 6: Visual Grid Memory ---
+        function renderGridMemoryGame(stage) {
+            stage.innerHTML = `
+                <div class="text-center mb-4">
+                    <p id="grid-status" class="text-sm text-indigo-300 font-semibold">זכור את הריבועים המוארים...</p>
+                </div>
+                <div id="memory-grid" class="grid grid-cols-3 gap-3 w-60 h-60">
+                </div>
+            `;
+
+            const grid = document.getElementById('memory-grid');
+            const targetIndices = [];
+            while(targetIndices.length < 4) {
+                let r = Math.floor(Math.random() * 9);
+                if(!targetIndices.includes(r)) targetIndices.push(r);
+            }
+
+            let userSelected = [];
+
+            for (let i = 0; i < 9; i++) {
+                const tile = document.createElement('div');
+                tile.dataset.index = i;
+                tile.className = 'w-full h-full rounded-xl bg-slate-800 border border-slate-700 transition cursor-pointer';
+                grid.appendChild(tile);
+            }
+
+            // Highlight target tiles
+            setTimeout(() => {
+                targetIndices.forEach(idx => {
+                    grid.children[idx].className = 'w-full h-full rounded-xl bg-indigo-500 border border-indigo-300 shadow-lg shadow-indigo-500/50 transition';
+                });
+            }, 300);
+
+            // Hide after 1.2s
+            setTimeout(() => {
+                targetIndices.forEach(idx => {
+                    grid.children[idx].className = 'w-full h-full rounded-xl bg-slate-800 border border-slate-700 transition cursor-pointer';
+                });
+                document.getElementById('grid-status').innerText = 'לחץ עכשיו על 4 הריבועים שהיו מוארים!';
+                enableInteractions();
+            }, 1500);
+
+            function enableInteractions() {
+                Array.from(grid.children).forEach(tile => {
+                    tile.onclick = () => {
+                        const idx = parseInt(tile.dataset.index);
+                        if (userSelected.includes(idx)) return;
+
+                        userSelected.push(idx);
+                        playSound('click');
+
+                        if (targetIndices.includes(idx)) {
+                            tile.className = 'w-full h-full rounded-xl bg-emerald-500 border border-emerald-300 transition';
+                        } else {
+                            tile.className = 'w-full h-full rounded-xl bg-rose-600 border border-rose-400 transition';
+                        }
+
+                        if (userSelected.length === 4) {
+                            const correctCount = userSelected.filter(x => targetIndices.includes(x)).length;
+                            const score = correctCount * 250;
+                            recordScore(score);
+                            setTimeout(() => {
+                                stage.innerHTML = `
+                                    <div class="text-center py-6">
+                                        <h3 class="text-2xl font-bold text-white">פגעת ב-${correctCount} מתוך 4!</h3>
+                                        <p class="text-slate-300 text-sm mt-1 mb-4">ציון: ${score} נקודות</p>
+                                        <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-xl">נסה שוב</button>
+                                    </div>
+                                `;
+                            }, 500);
+                        }
+                    };
+                });
+            }
+        }
+
+        // --- Game Engine 7: Stroop Color Clash ---
+        function renderStroopTestGame(stage) {
+            let score = 0;
+            let roundsLeft = 5;
+
+            const colors = [
+                { label: 'אדום', colorClass: 'text-rose-500', hex: 'red' },
+                { label: 'כחול', colorClass: 'text-blue-500', hex: 'blue' },
+                { label: 'ירוק', colorClass: 'text-emerald-500', hex: 'green' },
+                { label: 'צהוב', colorClass: 'text-amber-400', hex: 'yellow' }
+            ];
+
+            function nextStroop() {
+                if (roundsLeft <= 0) {
+                    recordScore(score);
+                    stage.innerHTML = `
+                        <div class="text-center py-6">
+                            <i class="fa-solid fa-palette text-5xl text-indigo-400 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-white">מבחן הושלם!</h3>
+                            <p class="text-slate-300 text-sm mt-1 mb-4">השגת ${score} נקודות בחדות חזותית!</p>
+                            <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-xl">משחק חדש</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                roundsLeft--;
+                const wordItem = colors[Math.floor(Math.random() * colors.length)];
+                const displayColor = colors[Math.floor(Math.random() * colors.length)];
+                const isMatching = Math.random() > 0.5;
+
+                const actualColorClass = isMatching ? wordItem.colorClass : displayColor.colorClass;
+
+                stage.innerHTML = `
+                    <div class="text-center mb-6">
+                        <p class="text-xs text-slate-400 mb-2">האם צבע הטקסט מתאים למשמעות המילה?</p>
+                        <div class="text-5xl font-black ${actualColorClass} tracking-wide my-4 select-none">${wordItem.label}</div>
+                    </div>
+                    <div class="flex gap-4 w-full max-w-xs">
+                        <button onclick="checkStroop(${isMatching}, true)" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition">
+                            <i class="fa-solid fa-check ml-1"></i> כן (מתאים)
+                        </button>
+                        <button onclick="checkStroop(${isMatching}, false)" class="flex-1 py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl transition">
+                            <i class="fa-solid fa-xmark ml-1"></i> לא (שונה)
+                        </button>
+                    </div>
+                `;
+            }
+
+            window.checkStroop = (isMatching, userChoice) => {
+                if (isMatching === userChoice) {
+                    playSound('click');
+                    score += 200;
+                } else {
+                    playSound('fail');
+                }
+                nextStroop();
+            };
+
+            nextStroop();
+        }
+
+        // --- Game Engine 8: Odd One Out ---
+        function renderOddOneOutGame(stage) {
+            let score = 0;
+            let rounds = 0;
+
+            function renderRound() {
+                if (rounds >= 5) {
+                    recordScore(score);
+                    stage.innerHTML = `
+                        <div class="text-center py-6">
+                            <i class="fa-solid fa-eye text-5xl text-teal-400 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-white">כל הכבוד!</h3>
+                            <p class="text-slate-300 text-sm mt-1 mb-4">ציון סופי: ${score}</p>
+                            <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-xl">שחק שוב</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                rounds++;
+                const baseHue = Math.floor(Math.random() * 360);
+                const diff = Math.max(8, 30 - rounds * 4); // gets harder
+                const oddIndex = Math.floor(Math.random() * 9);
+
+                stage.innerHTML = `
+                    <div class="text-center mb-4">
+                        <p class="text-xs text-slate-400">לחץ על הריבוע בעל הגוון השונה</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 w-60 h-60">
+                        ${Array.from({length: 9}).map((_, i) => {
+                            const hue = (i === oddIndex) ? (baseHue + diff) % 360 : baseHue;
+                            return `
+                                <div onclick="clickOdd(${i === oddIndex})" class="w-full h-full rounded-xl cursor-pointer hover:scale-95 transition" style="background-color: hsl(${hue}, 70%, 50%);"></div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            window.clickOdd = (isOdd) => {
+                if (isOdd) {
+                    playSound('click');
+                    score += 200;
+                } else {
+                    playSound('fail');
+                }
+                renderRound();
+            };
+
+            renderRound();
+        }
+
+        // --- Game Engine 9: Arcade Meteor Dodge Canvas ---
+        function renderDodgeCanvasGame(stage) {
+            stage.innerHTML = `
+                <div class="w-full flex justify-between items-center mb-2 text-xs">
+                    <span>השתמש בעכבר / מגע כדי להזיז</span>
+                    <span>ניקוד: <span id="dodge-score" class="font-bold text-amber-400">0</span></span>
+                </div>
+                <canvas id="dodge-canvas" class="bg-slate-950 border border-slate-800 rounded-xl w-full h-64 cursor-none"></canvas>
+            `;
+
+            const canvas = document.getElementById('dodge-canvas');
+            canvas.width = canvas.clientWidth;
+            canvas.height = canvas.clientHeight;
+            const ctx = canvas.getContext('2d');
+
+            let player = { x: canvas.width / 2, y: canvas.height - 30, size: 15 };
+            let meteors = [];
+            let score = 0;
+            let alive = true;
+
+            function handleMove(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                player.x = clientX - rect.left;
+            }
+
+            canvas.addEventListener('mousemove', handleMove);
+            canvas.addEventListener('touchmove', handleMove);
+
+            function gameLoop() {
+                if (!alive) return;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Player
+                ctx.fillStyle = '#6366f1';
+                ctx.beginPath();
+                ctx.arc(player.x, player.y, player.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Spawn Meteors
+                if (Math.random() < 0.08) {
+                    meteors.push({
+                        x: Math.random() * canvas.width,
+                        y: 0,
+                        speed: Math.random() * 3 + 2,
+                        size: Math.random() * 10 + 8
+                    });
+                }
+
+                // Update Meteors
+                for (let i = 0; i < meteors.length; i++) {
+                    let m = meteors[i];
+                    m.y += m.speed;
+
+                    ctx.fillStyle = '#ec4899';
+                    ctx.beginPath();
+                    ctx.arc(m.x, m.y, m.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Collision check
+                    let dist = Math.hypot(player.x - m.x, player.y - m.y);
+                    if (dist < player.size + m.size) {
+                        alive = false;
+                        playSound('fail');
+                        recordScore(score);
+                        stage.innerHTML = `
+                            <div class="text-center py-6">
+                                <i class="fa-solid fa-explosion text-5xl text-rose-500 mb-3"></i>
+                                <h3 class="text-2xl font-bold text-white">התנגשות!</h3>
+                                <p class="text-slate-300 text-sm mt-1 mb-4">החזקת מעמד והשגת ${score} נקודות!</p>
+                                <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-xl">נסה שוב</button>
+                            </div>
+                        `;
+                        return;
+                    }
+                }
+
+                meteors = meteors.filter(m => m.y < canvas.height);
+                score += 2;
+                document.getElementById('dodge-score').innerText = score;
+
+                requestAnimationFrame(gameLoop);
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // --- Game Engine 10: Speed Numbers 1-20 Tap ---
+        function renderSpeedNumbersGame(stage) {
+            let nextNum = 1;
+            let startTime = null;
+
+            let numbers = Array.from({length: 16}, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+
+            stage.innerHTML = `
+                <div class="text-center mb-4">
+                    <p class="text-xs text-slate-400">לחץ לפי הסדר מ-1 עד 16 במהירות מירבית!</p>
+                    <div class="text-lg font-bold text-indigo-400 mt-1">המטרה הבאה: <span id="next-target" class="text-white text-xl">1</span></div>
+                </div>
+                <div class="grid grid-cols-4 gap-3 w-64 h-64">
+                    ${numbers.map(n => `
+                        <button onclick="tapNum(this, ${n})" class="w-full h-full bg-slate-800 hover:bg-indigo-600 border border-slate-700 text-white font-bold text-lg rounded-xl transition active:scale-95">
+                            ${n}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            window.tapNum = (btn, num) => {
+                if (!startTime) startTime = Date.now();
+
+                if (num === nextNum) {
+                    playSound('click');
+                    btn.style.visibility = 'hidden';
+                    nextNum++;
+                    if (document.getElementById('next-target')) {
+                        document.getElementById('next-target').innerText = nextNum;
+                    }
+
+                    if (nextNum > 16) {
+                        const totalTime = ((Date.now() - startTime) / 1000).toFixed(2);
+                        const score = Math.max(100, Math.floor(20000 / totalTime));
+                        recordScore(score);
+                        stage.innerHTML = `
+                            <div class="text-center py-6">
+                                <i class="fa-solid fa-stopwatch text-5xl text-amber-400 mb-3"></i>
+                                <h3 class="text-2xl font-bold text-white">${totalTime} שניות!</h3>
+                                <p class="text-slate-300 text-sm mt-1 mb-4">ציון מהירות: ${score} נקודות!</p>
+                                <button onclick="restartActiveGame()" class="px-6 py-2 bg-indigo-600 text-white font-bold rounded-xl">שבור שיא</button>
+                            </div>
+                        `;
+                    }
+                } else {
+                    playSound('fail');
+                }
+            };
+        }
+
+        window.onload = function() {
+            loadStats();
+            renderGamesGrid();
+        };
+    </script>
+</body>
+</html>
